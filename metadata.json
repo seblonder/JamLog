@@ -1,0 +1,6 @@
+{
+  "name": "JamCut",
+  "description": "Local-first jam session review studio with in-browser 16 kHz mono audio resampling, waveform playback, timestamped highlights, and Gemini Instant or Overnight Batch analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
