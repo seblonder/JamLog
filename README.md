@@ -29,6 +29,19 @@ npm run build
 NODE_ENV=production npm start
 ```
 
+## Synology NAS (Container Manager / Docker)
+
+1. Push this repo to GitHub, then clone or extract it into a folder on your NAS (for example `/volume1/docker/jamcut`).
+2. Inside that folder, copy `.env.example` to `.env` and set `GEMINI_API_KEY="your_key_here"` (and leave `PORT=3000`).
+3. Create empty `data` and `uploads` subfolders if they don't already exist.
+4. In **Container Manager → Project → Create**, point to `/volume1/docker/jamcut` (it will automatically detect `docker-compose.yml`), then build and start the project.
+   *(Or via SSH in that folder: `docker compose up -d --build`.)*
+5. Test directly at `http://<nas-ip>:3000` before setting up any reverse proxy.
+
+If you add a Synology Reverse Proxy (Control Panel → Login Portal → Advanced → Reverse Proxy):
+- Forward your hostname to `http://localhost:3000`.
+- Increase the proxy timeout (instant reviews on long jams can take longer than 60 seconds) and allow large request bodies (up to 150 MB for audio uploads).
+
 ## Privacy notes
 
 - Your `GEMINI_API_KEY` stays strictly on the local Express server and is never sent to the browser.
